@@ -1,54 +1,40 @@
-# Hola, soy Gonzalo Arrieta 👋
-
-### AI Automation Engineer · Buenos Aires, Argentina
-
-Construyo agentes de IA y automatizaciones para problemas reales de negocio. Antes de la tecnología trabajé 4 años en operaciones: logística, coordinación de equipos, e-commerce y atención al cliente. Sé cómo funciona una operación por dentro antes de proponer qué automatizar.
-
+# Hi, I'm Gonzalo Arrieta
+ 
+**AI Automation Engineer** · LLM agents, n8n and Supabase · 4 years running operations and e-commerce before writing code
+ 
+I build automations for small businesses that sell through WhatsApp and Mercado Libre. I start from the owner's problem (messages piling up, buyer questions answered at midnight, stock that runs out without anyone noticing) and ship the agent, the panel and the guardrails around it.
+ 
 ---
-
-## 🔧 En qué estoy trabajando
-
+ 
+## What I've built
+ 
+### Velia: AI agent and client panel for small businesses
+- **The problem:** owners answer WhatsApp and Mercado Libre questions by hand, often after hours, and lose sales while they do.
+- **What I built:** a WhatsApp agent in n8n that sorts each message (new lead, customer, spam), scores leads with an LLM and hands the qualified ones to a CRM; and a multi-tenant panel (Next.js + Supabase with row-level security) where each business sees its own numbers, AI-suggested answers to buyer questions and stock alerts.
+- **Kept it running:** fixed duplicate messages, changes in the WhatsApp API format and a model retired by its provider.
+- **Live:** [app.veliapp.com.ar](https://app.veliapp.com.ar) (demo data)
+ 
 ### [velia-core](https://github.com/GonzaloArrieta/velia-core)
-
-Núcleo en Python de Velia, un agente de IA para WhatsApp pensado para inmobiliarias.
-
-- Webhook en **FastAPI** que valida cada mensaje y descarta duplicados con una restricción única en **PostgreSQL**.
-- **Clasificador de consultas** (interesado, cliente o spam) con un **set de evaluación** de 20 casos reales del rubro: acierta 20 de 20.
-- **Tests con pytest**, imagen de **Docker** y **CI en GitHub Actions** que corre todo contra una base temporal en cada push.
-
-### [Velia](https://veliapp.com.ar)
-
-Empezó como emprendimiento y hoy es mi laboratorio. La primera versión funciona en n8n:
-
-- Responde texto, audio (transcripción con Whisper) e imágenes por WhatsApp, con memoria de conversación por contacto.
-- Arquitectura multi-tenant con aislamiento por organización (**Row-Level Security** en Supabase).
-- Dashboard por organización en Next.js sobre Vercel.
-- Resolví problemas reales de confiabilidad: mensajes duplicados, cambios de formato de la API de WhatsApp y el retiro de un modelo por parte del proveedor.
-- Revisión de seguridad con corrección de los hallazgos: límites a la entrada del usuario, delimitación de prompts y errores que no exponen información interna.
-- Llevé también la parte comercial: más de 160 inmobiliarias relevadas, 90 contactadas y demos.
-
+Python core for Velia: FastAPI webhook that drops duplicate messages with a unique constraint in PostgreSQL; an LLM classifier (lead, customer, spam) that gets 20 out of 20 on a set of real cases; semantic search with pgvector (hit@3 evaluation); pytest, Docker, and CI on GitHub Actions against a temporary database on every push.
+ 
+### [ticket-router](https://github.com/GonzaloArrieta/ticket-router)
+Classifies and routes e-commerce support tickets with an LLM. The business rules live in one file the team can edit, and 21 test cases check every change.
+ 
+### Job-search pipeline (n8n)
+- **The problem:** about 100 listings per run, most of them irrelevant.
+- **What I built:** a pipeline that scores each listing with the Claude API and sends only the good ones to Telegram.
+- **Result:** about 100 down to 12 per run, and a code pre-filter cut API cost by 88%.
+ 
 ---
-
-## 🧪 Cómo trabajo
-
-Vengo de QA. Pienso en casos borde, manejo de errores y en que las cosas funcionen fuera de la demo. Y mido antes de cambiar: si toco un prompt, vuelvo a correr el set de evaluación.
-
----
-
-## 🛠 Stack
-
-**IA:** APIs de Anthropic, OpenAI y Groq · Whisper · prompt engineering · guardrails
-**Backend y datos:** Python · FastAPI · PostgreSQL · Supabase · APIs REST · webhooks · Evolution API
-**Testing:** pytest · Postman · Selenium · Cucumber
-**Infraestructura:** Docker · GitHub Actions · n8n self-hosted · Easypanel · Vercel · Git
-**Frontend:** Next.js
-
----
-
-## 📫 Contacto
-
-- 💼 [LinkedIn](https://linkedin.com/in/pablo-gonzalo-arrieta)
-- 📧 pablogonzaloarrieta7@gmail.com
-- 📍 Caseros, Buenos Aires (UTC-3)
-
-Busco roles de **AI Automation, Implementation o Solutions Engineer**, híbridos o presenciales en Buenos Aires.
+ 
+## How I work
+- **Spec first.** I write what needs to happen, then build it with Claude Code one step at a time and review every change before it ships.
+- **Data protected by default.** Row-level security on every table, secrets kept on the server, rate limits on AI endpoints. I audited my own stack and closed what was exposed.
+- **Measured, not assumed.** Classification sets, hit@3 and test cases before I say something works.
+ 
+## Stack
+Python (FastAPI, pytest) · TypeScript / Next.js · Supabase / PostgreSQL · pgvector · n8n · Claude / Anthropic API · Groq · Docker · GitHub Actions · Vercel
+ 
+## Contact
+[LinkedIn](https://linkedin.com/in/pablo-gonzalo-arrieta) · pablogonzaloarrieta7@gmail.com · Buenos Aires, Argentina (UTC-3)
+ 
